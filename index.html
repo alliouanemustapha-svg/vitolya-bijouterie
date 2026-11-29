@@ -1,0 +1,539 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Vitolya Bijouterie · Bijouterie à Marrakech, M'Hamid</title>
+  <meta name="description" content="Vitolya Bijouterie, avenue Al Khalij à M'Hamid, Marrakech. Vente, achat et réparation de bijoux : parures, colliers, boucles d'oreilles, joncs et bagues. Visitez la boutique.">
+  <meta name="theme-color" content="#0b1a4a">
+  <link rel="canonical" href="./">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_MA">
+  <meta property="og:site_name" content="Vitolya Bijouterie">
+  <meta property="og:title" content="Vitolya Bijouterie · Marrakech">
+  <meta property="og:description" content="Vente, achat et réparation de bijoux. 106, avenue Al Khalij, M'Hamid, Marrakech.">
+  <meta property="og:image" content="assets/brand/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/brand/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Manrope:wght@300;400;500;600&display=swap">
+  <link rel="preload" as="image" href="assets/brand/logo-vitolya-720.webp" type="image/webp">
+  <link rel="preload" as="image" href="assets/img/parure-buste-960.webp" type="image/webp" fetchpriority="high">
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="vendor/lenis/lenis.css">
+  <link rel="stylesheet" href="css/style.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "JewelryStore",
+    "name": "Vitolya Bijouterie",
+    "image": "assets/brand/og-image.jpg",
+    "logo": "assets/brand/logo-vitolya-720.png",
+    "telephone": "+212663053980",
+    "email": "Vitolyabijouterie@gmail.com",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "106, avenue Al Khalij, M'Hamid",
+      "addressLocality": "Marrakech",
+      "addressCountry": "MA"
+    },
+    "geo": { "@type": "GeoCoordinates", "latitude": 31.5945976, "longitude": -8.032302 },
+    "hasMap": "https://maps.app.goo.gl/UX8Y95KHHbAufbwf9",
+    "founder": { "@type": "Person", "name": "Ayoub Zine-Eddine" },
+    "sameAs": [
+      "https://www.instagram.com/bijouterie_vitolya/",
+      "https://www.facebook.com/bijouterie_vitolya",
+      "https://www.tiktok.com/@bijouterie_vitolya"
+    ],
+    "makesOffer": [
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Vente de bijoux" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Achat de bijoux" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Réparation de bijoux" } }
+    ]
+  }
+  </script>
+</head>
+<body class="is-loading">
+  <a class="skip-link" href="#main">Aller au contenu</a>
+
+  <!-- ============ LOADER ============ -->
+  <div class="loader" aria-hidden="true">
+    <div class="loader__inner">
+      <img class="loader__logo" src="assets/brand/logo-vitolya-720.webp" alt="" width="360" height="119">
+      <span class="loader__line"><span></span></span>
+      <span class="loader__caption">Marrakech</span>
+    </div>
+    <div class="loader__curtain"></div>
+  </div>
+
+  <!-- ============ HEADER ============ -->
+  <header class="header" data-header>
+    <div class="header__inner container">
+      <a class="header__logo" href="#accueil" aria-label="Vitolya Bijouterie, retour à l'accueil">
+        <img src="assets/brand/logo-vitolya-360.webp" alt="Vitolya Bijouterie" width="180" height="60">
+      </a>
+      <nav class="nav" aria-label="Navigation principale">
+        <ul class="nav__list">
+          <li><a href="#maison" data-nav>La Maison</a></li>
+          <li><a href="#collection" data-nav>Collection</a></li>
+          <li><a href="#experience" data-nav>L'Expérience</a></li>
+          <li><a href="#boutique" data-nav>La Boutique</a></li>
+          <li><a href="#contact" data-nav>Contact</a></li>
+        </ul>
+      </nav>
+      <a class="header__cta btn btn--ghost btn--sm" href="tel:+212663053980">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-phone"/></svg><span>06 63 05 39 80</span>
+      </a>
+      <button class="burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu" data-burger>
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile menu -->
+  <div class="menu" id="menu" data-menu aria-hidden="true">
+    <div class="menu__bg"></div>
+    <nav class="menu__nav" aria-label="Menu mobile">
+      <ol>
+        <li><a href="#accueil"><span>01</span>Accueil</a></li>
+        <li><a href="#maison"><span>02</span>La Maison</a></li>
+        <li><a href="#collection"><span>03</span>Collection</a></li>
+        <li><a href="#experience"><span>04</span>L'Expérience</a></li>
+        <li><a href="#boutique"><span>05</span>La Boutique</a></li>
+        <li><a href="#contact"><span>06</span>Contact</a></li>
+      </ol>
+      <div class="menu__foot">
+        <a href="tel:+212663053980">06 63 05 39 80</a>
+        <p>106, avenue Al Khalij · M'Hamid · Marrakech</p>
+      </div>
+    </nav>
+  </div>
+
+  <main id="main">
+
+    <!-- ============ 01 HERO ============ -->
+    <section class="hero" id="accueil" aria-labelledby="hero-title">
+      <div class="hero__bg" aria-hidden="true">
+        <div class="hero__glow"></div>
+        <svg class="hero__rings" viewBox="0 0 800 800"><circle cx="400" cy="400" r="160"/><circle cx="400" cy="400" r="250"/><circle cx="400" cy="400" r="340"/><circle cx="400" cy="400" r="395"/></svg>
+        <div class="sparkles"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+
+      <div class="hero__inner container">
+        <div class="hero__text">
+          <p class="eyebrow hero__eyebrow" data-hero-fade><span class="eyebrow__line"></span>Bijouterie · Marrakech</p>
+          <h1 class="hero__title" id="hero-title">
+            <span class="line"><span class="word">L'éclat</span> <span class="word">de</span> <span class="word">l'or,</span></span>
+            <span class="line"><em class="word">l'art</em> <em class="word">du</em> <em class="word">détail.</em></span>
+          </h1>
+          <p class="hero__lead" data-hero-fade>Parures, colliers, joncs et bagues&nbsp;: découvrez nos pièces en boutique, au 106, avenue Al Khalij à M'Hamid.</p>
+          <div class="hero__ctas" data-hero-fade>
+            <a class="btn btn--gold" href="#collection"><span>Découvrir la collection</span><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow"/></svg></a>
+            <a class="btn btn--ghost" href="#boutique"><span>Visiter la boutique</span></a>
+          </div>
+        </div>
+
+        <div class="hero__visual">
+          <figure class="arch arch--hero" data-hero-arch>
+            <div class="arch__frame">
+              <img data-parallax="0.08" src="assets/img/parure-buste-960.webp"
+                   srcset="assets/img/parure-buste-480.webp 480w, assets/img/parure-buste-960.webp 960w, assets/img/parure-buste-1600.webp 1600w"
+                   sizes="(max-width: 900px) 80vw, 38vw" alt="Parure filigrane : collier et boucles d'oreilles présentés sur buste en vitrine Vitolya"
+                   width="960" height="1440" fetchpriority="high" decoding="async">
+            </div>
+          </figure>
+          <figure class="arch arch--small" data-hero-arch>
+            <div class="arch__frame">
+              <img data-parallax="-0.06" src="assets/img/collier-goutte-480.webp"
+                   srcset="assets/img/collier-goutte-480.webp 480w, assets/img/collier-goutte-960.webp 960w"
+                   sizes="(max-width: 900px) 40vw, 16vw" alt="Collier à pendentif goutte en filigrane d'or"
+                   width="480" height="720" decoding="async">
+            </div>
+          </figure>
+          <div class="hero__badge" data-hero-fade>
+            <img src="assets/brand/emblem.png" alt="" width="42" height="33">
+            <span>Vente<br>Achat<br>Réparation</span>
+          </div>
+        </div>
+      </div>
+
+      <a class="hero__scroll" href="#maison" aria-label="Défiler vers La Maison"><span>Défiler</span><i></i></a>
+    </section>
+
+    <!-- Marquee -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span>Vente de bijoux</span><b>◆</b><span>Achat d'or</span><b>◆</b><span>Réparation</span><b>◆</b><span>Parures</span><b>◆</b><span>Colliers</span><b>◆</b><span>Joncs &amp; bagues</span><b>◆</b><span>M'Hamid · Marrakech</span><b>◆</b>
+        <span>Vente de bijoux</span><b>◆</b><span>Achat d'or</span><b>◆</b><span>Réparation</span><b>◆</b><span>Parures</span><b>◆</b><span>Colliers</span><b>◆</b><span>Joncs &amp; bagues</span><b>◆</b><span>M'Hamid · Marrakech</span><b>◆</b>
+      </div>
+    </div>
+
+    <!-- ============ 02 ABOUT ============ -->
+    <section class="about section" id="maison" aria-labelledby="about-title">
+      <div class="container about__grid">
+        <div class="about__media">
+          <figure class="about__img about__img--main reveal-img">
+            <img data-parallax="0.06" src="assets/img/boucles-bague-buste-960.webp"
+                 srcset="assets/img/boucles-bague-buste-480.webp 480w, assets/img/boucles-bague-buste-960.webp 960w, assets/img/boucles-bague-buste-1600.webp 1600w"
+                 sizes="(max-width: 900px) 85vw, 34vw" alt="Boucles d'oreilles en goutte filigranées et bague assortie sur présentoir"
+                 width="960" height="1440" loading="lazy" decoding="async">
+          </figure>
+          <figure class="about__img about__img--accent reveal-img">
+            <img data-parallax="-0.05" src="assets/img/collier-pendentif-480.webp"
+                 srcset="assets/img/collier-pendentif-480.webp 480w, assets/img/collier-pendentif-960.webp 960w"
+                 sizes="(max-width: 900px) 45vw, 18vw" alt="Collier filigrane à pendentif sur buste en velours"
+                 width="480" height="720" loading="lazy" decoding="async">
+          </figure>
+          <span class="about__vertical" aria-hidden="true">Vitolya · Bijouterie</span>
+        </div>
+
+        <div class="about__content">
+          <p class="eyebrow reveal"><span class="section-num">02</span>La Maison</p>
+          <h2 class="title reveal" id="about-title">Une bijouterie de confiance,<br><em>au cœur de M'Hamid.</em></h2>
+          <p class="lead reveal">Chez Vitolya, chaque bijou se découvre de près, se touche, s'essaie. Ayoub Zine-Eddine vous reçoit en boutique pour vous guider parmi nos parures, colliers, boucles d'oreilles, joncs et bagues.</p>
+          <p class="reveal">Que vous cherchiez la pièce d'une occasion, le cadeau d'une vie, ou que vous souhaitiez vendre ou faire réparer un bijou qui vous est cher, nous prenons le temps de vous écouter et de vous conseiller.</p>
+
+          <ul class="pillars">
+            <li class="reveal"><span class="pillars__num">I</span><h3>Vente</h3><p>Une sélection de pièces présentées en écrin, à découvrir en boutique.</p></li>
+            <li class="reveal"><span class="pillars__num">II</span><h3>Achat</h3><p>Vous souhaitez vendre un bijou&nbsp;? Nous l'examinons avec vous, en toute transparence.</p></li>
+            <li class="reveal"><span class="pillars__num">III</span><h3>Réparation</h3><p>Fermoir, chaîne, bijou abîmé&nbsp;: confiez-le-nous pour lui redonner son éclat.</p></li>
+          </ul>
+
+          <div class="about__sign reveal">
+            <span class="about__sign-name">Ayoub Zine-Eddine</span>
+            <span class="about__sign-role">Vitolya Bijouterie</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 03 COLLECTION ============ -->
+    <section class="collection section section--ivory" id="collection" aria-labelledby="collection-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow reveal"><span class="section-num">03</span>Notre Collection</p>
+          <h2 class="title reveal" id="collection-title">Des pièces qui <em>captent la lumière.</em></h2>
+          <p class="section-head__lead reveal">Un aperçu des bijoux exposés en boutique. Chaque pièce se découvre mieux en vrai&nbsp;: passez nous voir ou demandez-nous des photos sur WhatsApp.</p>
+        </header>
+
+        <div class="filters reveal" role="tablist" aria-label="Filtrer la collection">
+          <button class="filters__btn is-active" role="tab" aria-selected="true" data-filter="all">Tout voir</button>
+          <button class="filters__btn" role="tab" aria-selected="false" data-filter="colliers">Colliers &amp; parures</button>
+          <button class="filters__btn" role="tab" aria-selected="false" data-filter="boucles">Boucles d'oreilles</button>
+          <button class="filters__btn" role="tab" aria-selected="false" data-filter="bracelets">Joncs &amp; bagues</button>
+          <button class="filters__btn" role="tab" aria-selected="false" data-filter="ecrins">Écrins</button>
+          <span class="filters__ink" aria-hidden="true"></span>
+        </div>
+
+        <ul class="gallery" data-gallery>
+          <li class="gallery__item gallery__item--tall" data-cat="colliers">
+            <button class="gallery__card" type="button" data-lightbox data-full="assets/img/parure-buste-1600.webp">
+              <img src="assets/img/parure-buste-960.webp" srcset="assets/img/parure-buste-480.webp 480w, assets/img/parure-buste-960.webp 960w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 31vw" alt="Parure filigrane complète sur buste" width="960" height="1440" loading="lazy" decoding="async">
+              <span class="gallery__cap"><small>Colliers &amp; parures</small>Parure filigrane</span>
+            </button>
+          </li>
+          <li class="gallery__item" data-cat="colliers">
+            <button class="gallery__card" type="button" data-lightbox data-full="assets/img/collier-filigrane-1600.webp">
+              <img src="assets/img/collier-filigrane-960.webp" srcset="assets/img/collier-filigrane-480.webp 480w, assets/img/collier-filigrane-960.webp 960w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 31vw" alt="Collier en filigrane d'or au pendentif ajouré" width="960" height="1440" loading="lazy" decoding="async">
+              <span class="gallery__cap"><small>Colliers &amp; parures</small>Collier filigrane</span>
+            </button>
+          </li>
+          <li class="gallery__item" data-cat="boucles">
+            <button class="gallery__card" type="button" data-lightbox data-full="assets/img/boucles-filigrane-1600.webp">
+              <img src="assets/img/boucles-filigrane-960.webp" srcset="assets/img/boucles-filigrane-480.webp 480w, assets/img/boucles-filigrane-960.webp 960w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 31vw" alt="Boucles d'oreilles en goutte filigranées et bague" width="960" height="1440" loading="lazy" decoding="async">
+              <span class="gallery__cap"><small>Boucles d'oreilles</small>Gouttes filigranées</span>
+            </button>
+          </li>
+          <li class="gallery__item" data-cat="bracelets">
+            <button class="gallery__card" type="button" data-lightbox data-full="assets/img/jonc-ecrin-1600.webp">
+              <img src="assets/img/jonc-ecrin-960.webp" srcset="assets/img/jonc-ecrin-480.webp 480w, assets/img/jonc-ecrin-960.webp 960w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 31vw" alt="Jonc ciselé présenté dans son écrin blanc" width="960" height="1440" loading="lazy" decoding="async">
+              <span class="gallery__cap"><small>Joncs &amp; bagues</small>Jonc en écrin</span>
+            </button>
+          </li>
+          <li class="gallery__item gallery__item--tall" data-cat="ecrins">
+            <button class="gallery__card" type="button" data-lightbox data-full="assets/img/ecrins-vitrine-1600.webp">
+              <img src="assets/img/ecrins-vitrine-960.webp" srcset="assets/img/ecrins-vitrine-480.webp 480w, assets/img/ecrins-vitrine-960.webp 960w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 31vw" alt="Écrins présentant un bracelet et une bague en vitrine" width="960" height="1440" loading="lazy" decoding="async">
+              <span class="gallery__cap"><small>Écrins</small>Vitrine</span>
+            </button>
+          </li>
+          <li class="gallery__item" data-cat="colliers">
+            <button class="gallery__card" type="button" data-lightbox data-full="assets/img/collier-goutte-1600.webp">
+              <img src="assets/img/collier-goutte-960.webp" srcset="assets/img/collier-goutte-480.webp 480w, assets/img/collier-goutte-960.webp 960w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 31vw" alt="Collier à grand pendentif goutte" width="960" height="1440" loading="lazy" decoding="async">
+              <span class="gallery__cap"><small>Colliers &amp; parures</small>Pendentif goutte</span>
+            </button>
+          </li>
+          <li class="gallery__item" data-cat="bracelets">
+            <button class="gallery__card" type="button" data-lightbox data-full="assets/img/bague-ecrin-1600.webp">
+              <img src="assets/img/bague-ecrin-960.webp" srcset="assets/img/bague-ecrin-480.webp 480w, assets/img/bague-ecrin-960.webp 960w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 31vw" alt="Bague présentée dans un écrin ouvert" width="960" height="1440" loading="lazy" decoding="async">
+              <span class="gallery__cap"><small>Joncs &amp; bagues</small>Bague en écrin</span>
+            </button>
+          </li>
+          <li class="gallery__item gallery__item--tall" data-cat="boucles">
+            <button class="gallery__card" type="button" data-lightbox data-full="assets/img/boucles-bague-buste-1600.webp">
+              <img src="assets/img/boucles-bague-buste-960.webp" srcset="assets/img/boucles-bague-buste-480.webp 480w, assets/img/boucles-bague-buste-960.webp 960w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 31vw" alt="Ensemble boucles d'oreilles et bague sur présentoir" width="960" height="1440" loading="lazy" decoding="async">
+              <span class="gallery__cap"><small>Boucles d'oreilles</small>Ensemble assorti</span>
+            </button>
+          </li>
+          <li class="gallery__item" data-cat="bracelets">
+            <button class="gallery__card" type="button" data-lightbox data-full="assets/img/jonc-detail-1600.webp">
+              <img src="assets/img/jonc-detail-960.webp" srcset="assets/img/jonc-detail-480.webp 480w, assets/img/jonc-detail-960.webp 960w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 31vw" alt="Détail d'un jonc ciselé en or" width="960" height="1440" loading="lazy" decoding="async">
+              <span class="gallery__cap"><small>Joncs &amp; bagues</small>Jonc ciselé</span>
+            </button>
+          </li>
+          <li class="gallery__item" data-cat="ecrins">
+            <button class="gallery__card" type="button" data-lightbox data-full="assets/img/ecrins-presentation-1600.webp">
+              <img src="assets/img/ecrins-presentation-960.webp" srcset="assets/img/ecrins-presentation-480.webp 480w, assets/img/ecrins-presentation-960.webp 960w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 31vw" alt="Bracelet et bague assortis dans leurs écrins" width="960" height="1440" loading="lazy" decoding="async">
+              <span class="gallery__cap"><small>Écrins</small>Ensemble en écrins</span>
+            </button>
+          </li>
+          <li class="gallery__item" data-cat="bracelets">
+            <button class="gallery__card" type="button" data-lightbox data-full="assets/img/jonc-profil-1600.webp">
+              <img src="assets/img/jonc-profil-960.webp" srcset="assets/img/jonc-profil-480.webp 480w, assets/img/jonc-profil-960.webp 960w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 31vw" alt="Jonc en or vu de profil" width="960" height="1440" loading="lazy" decoding="async">
+              <span class="gallery__cap"><small>Joncs &amp; bagues</small>Jonc de profil</span>
+            </button>
+          </li>
+          <li class="gallery__item" data-cat="ecrins">
+            <button class="gallery__card" type="button" data-lightbox data-full="assets/img/ecrin-bracelet-1600.webp">
+              <img src="assets/img/ecrin-bracelet-960.webp" srcset="assets/img/ecrin-bracelet-480.webp 480w, assets/img/ecrin-bracelet-960.webp 960w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 31vw" alt="Bracelet présenté dans son écrin sur la vitrine en verre" width="960" height="1440" loading="lazy" decoding="async">
+              <span class="gallery__cap"><small>Écrins</small>Bracelet en écrin</span>
+            </button>
+          </li>
+        </ul>
+
+        <div class="collection__cta reveal">
+          <p>Une pièce vous plaît&nbsp;? Demandez-nous plus de détails.</p>
+          <a class="btn btn--royal" href="https://wa.me/212663053980?text=Bonjour%20Vitolya%2C%20j%27ai%20vu%20une%20pi%C3%A8ce%20sur%20votre%20site%20et%20j%27aimerais%20plus%20d%27informations." target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-whatsapp"/></svg><span>Nous écrire sur WhatsApp</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 04 EXPERIENCE ============ -->
+    <section class="experience" id="experience" aria-labelledby="experience-title">
+      <div class="experience__intro container">
+        <p class="eyebrow eyebrow--light reveal"><span class="section-num">04</span>L'Expérience</p>
+        <h2 class="title title--light reveal" id="experience-title">Entrer chez Vitolya,<br><em>c'est prendre le temps.</em></h2>
+      </div>
+
+      <div class="experience__stage container" data-exp>
+        <div class="experience__visual" aria-hidden="true">
+          <div class="experience__frame">
+            <img class="is-active" src="assets/img/ecrins-reflet-960.webp" srcset="assets/img/ecrins-reflet-960.webp 960w, assets/img/ecrins-reflet-1600.webp 1600w" sizes="(max-width: 900px) 90vw, 44vw" alt="" width="960" height="1440" loading="lazy" decoding="async">
+            <img src="assets/img/ecrins-ensemble-960.webp" srcset="assets/img/ecrins-ensemble-960.webp 960w, assets/img/ecrins-ensemble-1600.webp 1600w" sizes="(max-width: 900px) 90vw, 44vw" alt="" width="960" height="1440" loading="lazy" decoding="async">
+            <img src="assets/img/jonc-lumiere-960.webp" srcset="assets/img/jonc-lumiere-960.webp 960w, assets/img/jonc-lumiere-1600.webp 1600w" sizes="(max-width: 900px) 90vw, 44vw" alt="" width="960" height="1440" loading="lazy" decoding="async">
+            <img src="assets/img/ecrins-set-960.webp" srcset="assets/img/ecrins-set-960.webp 960w, assets/img/ecrins-set-1600.webp 1600w" sizes="(max-width: 900px) 90vw, 44vw" alt="" width="960" height="1440" loading="lazy" decoding="async">
+            <span class="experience__corner experience__corner--tl"></span>
+            <span class="experience__corner experience__corner--br"></span>
+          </div>
+          <div class="experience__progress"><span data-exp-bar></span></div>
+          <p class="experience__counter"><span data-exp-count>01</span> / 04</p>
+        </div>
+
+        <ol class="experience__steps">
+          <li class="exp-step is-active" data-exp-step="0">
+            <figure class="exp-step__img"><img src="assets/img/ecrins-reflet-960.webp" alt="Écrins blancs alignés sur la vitrine en verre" width="960" height="1440" loading="lazy" decoding="async"></figure>
+            <span class="exp-step__num">01</span>
+            <h3>La vitrine</h3>
+            <p>Sous la lumière de nos vitrines, chaque pièce repose dans son écrin. On s'approche, on compare, on essaie&nbsp;: l'or se juge à l'œil et au poignet.</p>
+          </li>
+          <li class="exp-step" data-exp-step="1">
+            <figure class="exp-step__img"><img src="assets/img/ecrins-ensemble-960.webp" alt="Ensemble bracelet et bague présentés en écrins" width="960" height="1440" loading="lazy" decoding="async"></figure>
+            <span class="exp-step__num">02</span>
+            <h3>Le conseil</h3>
+            <p>Un cadeau, un mariage, un ensemble assorti&nbsp;? Nous vous accompagnons pour trouver la pièce juste, sans précipitation.</p>
+          </li>
+          <li class="exp-step" data-exp-step="2">
+            <figure class="exp-step__img"><img src="assets/img/jonc-lumiere-960.webp" alt="Jonc ciselé captant la lumière" width="960" height="1440" loading="lazy" decoding="async"></figure>
+            <span class="exp-step__num">03</span>
+            <h3>Achat &amp; réparation</h3>
+            <p>Vous souhaitez vendre un bijou ou en faire réparer un&nbsp;? Apportez-le en boutique&nbsp;: nous l'examinons avec vous et vous expliquons chaque étape.</p>
+          </li>
+          <li class="exp-step" data-exp-step="3">
+            <figure class="exp-step__img"><img src="assets/img/ecrins-set-960.webp" alt="Bijoux en écrins prêts à être offerts" width="960" height="1440" loading="lazy" decoding="async"></figure>
+            <span class="exp-step__num">04</span>
+            <h3>L'écrin</h3>
+            <p>Votre bijou repart dans son écrin, prêt à être porté ou offert. Le plus beau moment reste celui où on l'ouvre.</p>
+          </li>
+        </ol>
+      </div>
+
+      <blockquote class="quote container reveal">
+        <p>«&nbsp;Un bijou ne se choisit pas sur une photo. <em>Il se découvre à la lumière.</em>&nbsp;»</p>
+        <a class="btn btn--gold" href="#boutique"><span>Préparer ma visite</span><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow"/></svg></a>
+      </blockquote>
+    </section>
+
+    <!-- ============ 05 LOCATION ============ -->
+    <section class="location" id="boutique" aria-labelledby="location-title">
+      <div class="location__map" data-map role="region" aria-label="Carte interactive : emplacement de Vitolya Bijouterie à M'Hamid, Marrakech">
+        <noscript><p class="location__noscript">Activez JavaScript pour afficher la carte, ou <a href="https://maps.app.goo.gl/UX8Y95KHHbAufbwf9">ouvrez Google Maps</a>.</p></noscript>
+      </div>
+      <div class="location__veil" aria-hidden="true"></div>
+
+      <div class="location__card" data-loc-card>
+        <p class="eyebrow eyebrow--light"><span class="section-num">05</span>La Boutique</p>
+        <h2 class="location__title" id="location-title">Venez nous<br><em>rendre visite.</em></h2>
+        <address class="location__address">
+          <span class="location__label">Adresse</span>
+          106, avenue Al Khalij<br>M'Hamid, Marrakech<br>Maroc
+        </address>
+        <div class="location__row">
+          <div>
+            <span class="location__label">Téléphone</span>
+            <a href="tel:+212663053980">06 63 05 39 80</a>
+          </div>
+          <div>
+            <span class="location__label">WhatsApp</span>
+            <a href="https://wa.me/212663053980" target="_blank" rel="noopener">06 63 05 39 80</a>
+          </div>
+        </div>
+        <div class="location__actions">
+          <a class="btn btn--gold" href="https://maps.app.goo.gl/UX8Y95KHHbAufbwf9" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-compass"/></svg><span>Itinéraire</span></a>
+          <button class="btn btn--ghost" type="button" data-map-recenter><span>Recentrer la carte</span></button>
+        </div>
+        <p class="location__hint">Astuce&nbsp;: cliquez sur la carte pour l'explorer.</p>
+      </div>
+    </section>
+
+    <!-- ============ 06 CONTACT ============ -->
+    <section class="contact section" id="contact" aria-labelledby="contact-title">
+      <div class="container contact__grid">
+        <div class="contact__intro">
+          <p class="eyebrow reveal"><span class="section-num">06</span>Contact</p>
+          <h2 class="title reveal" id="contact-title">Parlons de<br><em>votre bijou.</em></h2>
+          <p class="lead reveal">Une question sur une pièce, une estimation, une réparation&nbsp;? Appelez-nous, écrivez-nous sur WhatsApp ou passez directement en boutique.</p>
+
+          <ul class="contact__list">
+            <li class="reveal">
+              <a class="contact__item" href="tel:+212663053980">
+                <span class="contact__icon"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-phone"/></svg></span>
+                <span><small>Téléphone</small>06 63 05 39 80</span>
+              </a>
+            </li>
+            <li class="reveal">
+              <a class="contact__item" href="https://wa.me/212663053980" target="_blank" rel="noopener">
+                <span class="contact__icon"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-whatsapp"/></svg></span>
+                <span><small>WhatsApp</small>06 63 05 39 80</span>
+              </a>
+            </li>
+            <li class="reveal">
+              <a class="contact__item" href="mailto:Vitolyabijouterie@gmail.com">
+                <span class="contact__icon"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-mail"/></svg></span>
+                <span><small>E-mail</small>Vitolyabijouterie@gmail.com</span>
+              </a>
+            </li>
+            <li class="reveal">
+              <a class="contact__item" href="https://maps.app.goo.gl/UX8Y95KHHbAufbwf9" target="_blank" rel="noopener">
+                <span class="contact__icon"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-pin"/></svg></span>
+                <span><small>Adresse · itinéraire</small>106, avenue Al Khalij, M'Hamid, Marrakech</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <form class="contact__form reveal" data-wa-form novalidate>
+          <div class="contact__form-head">
+            <h3>Écrivez-nous</h3>
+            <p>Votre message s'ouvre directement dans WhatsApp&nbsp;: aucune donnée n'est enregistrée sur ce site.</p>
+          </div>
+          <fieldset class="chips">
+            <legend>Votre demande</legend>
+            <label><input type="radio" name="subject" value="Achat d'un bijou" checked><span>Achat d'un bijou</span></label>
+            <label><input type="radio" name="subject" value="Vente d'un bijou"><span>Vendre un bijou</span></label>
+            <label><input type="radio" name="subject" value="Réparation"><span>Réparation</span></label>
+            <label><input type="radio" name="subject" value="Autre question"><span>Autre</span></label>
+          </fieldset>
+          <div class="field">
+            <input id="f-name" name="name" type="text" autocomplete="name" placeholder=" " required>
+            <label for="f-name">Votre prénom</label>
+          </div>
+          <div class="field">
+            <textarea id="f-msg" name="message" rows="4" placeholder=" " required></textarea>
+            <label for="f-msg">Votre message</label>
+          </div>
+          <p class="field__error" data-form-error role="alert" hidden>Merci d'indiquer votre prénom et votre message.</p>
+          <button class="btn btn--royal btn--block" type="submit"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-whatsapp"/></svg><span>Envoyer sur WhatsApp</span></button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="footer__top container">
+      <div class="footer__brand">
+        <img src="assets/brand/logo-vitolya-360.webp" alt="Vitolya Bijouterie" width="220" height="73" loading="lazy">
+        <p>Vente · Achat · Réparation de bijoux</p>
+      </div>
+      <nav class="footer__col" aria-label="Navigation du pied de page">
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="#accueil">Accueil</a></li>
+          <li><a href="#maison">La Maison</a></li>
+          <li><a href="#collection">Collection</a></li>
+          <li><a href="#experience">L'Expérience</a></li>
+          <li><a href="#boutique">La Boutique</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="footer__col">
+        <h4>Boutique</h4>
+        <address>106, avenue Al Khalij<br>M'Hamid, Marrakech</address>
+        <p><a href="tel:+212663053980">06 63 05 39 80</a><br><a href="mailto:Vitolyabijouterie@gmail.com">Vitolyabijouterie@gmail.com</a></p>
+      </div>
+      <div class="footer__col">
+        <h4>Suivez-nous</h4>
+        <p class="footer__handle">@Bijouterie_vitolya</p>
+        <ul class="socials">
+          <li><a href="https://www.instagram.com/bijouterie_vitolya/" target="_blank" rel="noopener" aria-label="Instagram"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-instagram"/></svg></a></li>
+          <li><a href="https://www.facebook.com/bijouterie_vitolya" target="_blank" rel="noopener" aria-label="Facebook"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-facebook"/></svg></a></li>
+          <li><a href="https://www.tiktok.com/@bijouterie_vitolya" target="_blank" rel="noopener" aria-label="TikTok"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-tiktok"/></svg></a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom container">
+      <p>© <span data-year>2026</span> Vitolya Bijouterie · Marrakech</p>
+      <a href="#accueil" class="footer__top-link">Haut de page ↑</a>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp -->
+  <a class="wa-float" href="https://wa.me/212663053980" target="_blank" rel="noopener" aria-label="Contacter Vitolya sur WhatsApp">
+    <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-whatsapp"/></svg>
+  </a>
+
+  <!-- Lightbox -->
+  <div class="lightbox" data-lb role="dialog" aria-modal="true" aria-label="Visionneuse d'images" hidden>
+    <button class="lightbox__close" type="button" data-lb-close aria-label="Fermer">×</button>
+    <button class="lightbox__nav lightbox__nav--prev" type="button" data-lb-prev aria-label="Image précédente"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow"/></svg></button>
+    <figure class="lightbox__figure">
+      <img data-lb-img alt="">
+      <figcaption data-lb-cap></figcaption>
+    </figure>
+    <button class="lightbox__nav lightbox__nav--next" type="button" data-lb-next aria-label="Image suivante"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow"/></svg></button>
+  </div>
+
+  <!-- Icon sprite -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h3.5l1.6 4-2.1 1.3a11 11 0 0 0 6.7 6.7l1.3-2.1 4 1.6V19a1.5 1.5 0 0 1-1.6 1.5A16.5 16.5 0 0 1 3.5 5.6 1.5 1.5 0 0 1 5 4Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><path d="M3.5 6h17v12h-17zM3.5 6.5l8.5 6.5 8.5-6.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11Z" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="10" r="2.3" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+    <symbol id="i-compass" viewBox="0 0 24 24"><path d="M3 11.5 21 4l-7.5 18-2.3-8.2L3 11.5Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+    <symbol id="i-whatsapp" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.2-.2-.4-.3Z"/></symbol>
+    <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor"/></symbol>
+    <symbol id="i-facebook" viewBox="0 0 24 24"><path fill="currentColor" d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4a21 21 0 0 0-2.3-.1c-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21h3.1Z"/></symbol>
+    <symbol id="i-tiktok" viewBox="0 0 24 24"><path fill="currentColor" d="M16.6 3h-3v12.2a2.7 2.7 0 1 1-2.7-2.7c.3 0 .6 0 .8.1V9.5a5.8 5.8 0 1 0 4.9 5.7V9a7.4 7.4 0 0 0 4.2 1.3V7.2a4.3 4.3 0 0 1-4.2-4.2Z"/></symbol>
+  </svg>
+
+  <script src="vendor/leaflet/leaflet.js" defer></script>
+  <script src="vendor/lenis/lenis.min.js" defer></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>

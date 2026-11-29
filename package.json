@@ -1,0 +1,16 @@
+{
+  "name": "vitolya-bijouterie",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Site vitrine de Vitolya Bijouterie, Marrakech",
+  "type": "module",
+  "scripts": {
+    "images": "node scripts/optimize-images.mjs",
+    "dev": "node scripts/serve.mjs"
+  },
+  "devDependencies": {
+    "leaflet": "^1.9.4",
+    "lenis": "^1.3.29",
+    "sharp": "^0.34.0"
+  }
+}

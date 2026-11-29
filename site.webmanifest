@@ -1,0 +1,12 @@
+{
+  "name": "Vitolya Bijouterie",
+  "short_name": "Vitolya",
+  "start_url": "./",
+  "display": "browser",
+  "background_color": "#0b1a4a",
+  "theme_color": "#0b1a4a",
+  "icons": [
+    { "src": "assets/brand/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "assets/brand/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
