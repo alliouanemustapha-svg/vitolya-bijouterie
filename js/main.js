@@ -291,6 +291,8 @@
 
   /* ---------- Map (Leaflet, lazy) ---------- */
   const mapEl = $('[data-map]');
+  const mapSection = $('#boutique');
+  const isTouch = matchMedia('(hover: none) and (pointer: coarse)').matches;
   let map = null;
   const markerHtml = `
     <div class="pin">
@@ -312,8 +314,10 @@
     const L = window.L;
     map = L.map(mapEl, {
       center: [STORE.lat, STORE.lng], zoom: 13, zoomControl: false, scrollWheelZoom: false,
-      attributionControl: true, zoomSnap: 0.25, tap: true,
+      attributionControl: true, zoomSnap: 0.25,
+      dragging: !isTouch, // on phones, one finger scrolls the page until the map is tapped
     });
+    if (isTouch) $('.location__hint').textContent = 'Touchez la carte pour l’explorer.';
     // OpenStreetMap tiles (no API key), re-coloured to royal blue & gold in CSS (.location__map .leaflet-tile-pane).
     // For high traffic, swap this URL for a keyed provider (MapTiler, Stadia…) — see README.
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
@@ -326,13 +330,33 @@
     const marker = L.marker([STORE.lat, STORE.lng], { icon, title: 'Vitolya Bijouterie', keyboard: true, riseOnHover: true }).addTo(map);
     marker.on('click', () => window.open(STORE.mapsUrl, '_blank', 'noopener'));
 
-    // Scroll-wheel zoom only once the visitor engages with the map
-    map.on('click focus', () => map.scrollWheelZoom.enable());
-    mapEl.addEventListener('mouseleave', () => map.scrollWheelZoom.disable());
+    // The map never captures page scrolling until the visitor engages with it:
+    // - mouse: wheel-zoom after a click, released when the pointer leaves the map
+    // - touch: one-finger panning after a tap, released when the map scrolls out of view
+    const activate = () => {
+      map.scrollWheelZoom.enable();
+      if (isTouch) { map.dragging.enable(); mapSection.classList.add('is-map-active'); }
+    };
+    const deactivate = () => {
+      map.scrollWheelZoom.disable();
+      if (isTouch) { map.dragging.disable(); mapSection.classList.remove('is-map-active'); }
+    };
+    map.on('click focus', activate);
+    mapEl.addEventListener('mouseleave', () => { if (!isTouch) deactivate(); });
+    new IntersectionObserver((en) => { if (!en[0].isIntersecting) deactivate(); }).observe(mapEl);
 
     map.setView(storeCenter(13), 13, { animate: false });
     setTimeout(() => map.flyTo(storeCenter(16.25), 16.25, { duration: reduceMotion ? 0 : 2.6, easeLinearity: 0.2 }), 300);
-    addEventListener('resize', () => map.setView(storeCenter(map.getZoom()), map.getZoom(), { animate: false }));
+
+    // Phones fire "resize" whenever the address bar shows/hides while scrolling:
+    // only react to real width changes, and never move a map the visitor is exploring.
+    let lastW = innerWidth;
+    addEventListener('resize', () => {
+      if (innerWidth === lastW) return;
+      lastW = innerWidth;
+      map.invalidateSize({ pan: false });
+      if (!mapSection.classList.contains('is-map-active')) map.setView(storeCenter(map.getZoom()), map.getZoom(), { animate: false });
+    });
   };
   new IntersectionObserver((en, obs) => {
     if (en[0].isIntersecting) { initMap(); obs.disconnect(); }

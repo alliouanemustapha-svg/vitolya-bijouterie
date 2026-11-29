@@ -573,7 +573,7 @@ svg { width: 1em; height: 1em; flex: none; }
   .exp-step__img img { width: 100%; height: 100%; object-fit: cover; }
   .exp-step__num { font-size: 3.6rem; }
   .location { flex-direction: column; align-items: stretch; min-height: 0; }
-  .location__map { position: relative; height: 62vh; min-height: 380px; }
+  .location__map { position: relative; height: 62vh; height: 62svh; min-height: 380px; }
   .location__veil { display: none; }
   .location__card { margin: -56px var(--gutter) var(--section-y); width: auto; }
   .location__map .leaflet-bottom { bottom: 64px; }
@@ -616,4 +616,17 @@ svg { width: 1em; height: 1em; flex: none; }
   .marquee__track { animation: none; }
   .reveal, [data-hero-fade] { opacity: 1; transform: none; }
   .reveal-img, [data-hero-arch] { clip-path: none; }
+}
+
+/* Touch devices: the map lets the page scroll until it is tapped */
+@media (hover: none) and (pointer: coarse) {
+  .location::after {
+    content: "Touchez la carte pour l\2019 explorer";
+    position: absolute; z-index: 3; left: 50%; top: 18px; transform: translateX(-50%);
+    padding: 8px 16px; border-radius: 999px; white-space: nowrap; pointer-events: none;
+    font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--gold-200); background: rgba(6, 15, 46, .78); border: 1px solid rgba(241, 214, 117, .35);
+    transition: opacity .4s;
+  }
+  .location.is-map-active::after { opacity: 0; }
 }
