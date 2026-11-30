@@ -1,15 +1,14 @@
 # Vitolya Bijouterie — site vitrine
 
 Static showcase website for **Vitolya Bijouterie**, 106 avenue Al Khalij, M'Hamid, Marrakech.
-Royal blue & gold identity, French copy, no e‑commerce.
+Minimal ivory design with the royal-blue logo as ink and refined gold accents. French copy, no e‑commerce.
 
 ## Structure
 
 ```
-index.html              Single page: hero, La Maison, Collection, L'Expérience, La Boutique (map), Contact, footer
+index.html              Single page: navigation, hero, collections, featured pieces, brand story, editorial, boutique & map, footer
 css/style.css           Design tokens + all styles (mobile breakpoints at 1000px and 640px)
-js/main.js              Loader, smooth scroll (Lenis), reveals, parallax, gallery filters + lightbox,
-                        sticky "Experience" stage, Leaflet map, WhatsApp contact form
+js/main.js              Intro veil, smooth scroll (Lenis), reveals, gentle parallax, collection viewer, Leaflet map
 vendor/                 Leaflet 1.9.4 and Lenis, self-hosted (no CDN dependency)
 assets/img/             Optimised photos (WebP 480/960/1600 + JPEG 1200)
 assets/brand/           Logo (WebP/PNG), diamond emblem, favicons, Open Graph image
@@ -42,6 +41,6 @@ to absolute URLs (e.g. `https://www.vitolya.ma/assets/brand/og-image.jpg`).
 - **Map tiles** come from OpenStreetMap (free, no key, attribution required). Their usage policy is meant for
   modest traffic; if the site gets busy, switch the tile URL in `js/main.js` to a keyed provider
   (MapTiler, Stadia Maps…). The royal-blue look is a CSS filter on `.leaflet-tile-pane`.
-- **Contact form** opens WhatsApp with a pre-filled message — nothing is stored or sent by the site.
+- **Collections** shown in the viewer are listed in `COLLECTIONS` at the top of `js/main.js`.
 - **Opening hours** were not on the card, so none are shown. Add them to the location card if wanted.
 - Respects `prefers-reduced-motion` (animations and smooth scroll are turned off).

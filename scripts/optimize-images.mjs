@@ -63,6 +63,14 @@ async function brand() {
     await sharp(logo).resize({ width: w }).webp({ quality: 90, alphaQuality: 100 }).toFile(path.join(OUT_BRAND, `logo-vitolya-${w}.webp`));
     await sharp(logo).resize({ width: w }).png({ compressionLevel: 9, palette: true }).toFile(path.join(OUT_BRAND, `logo-vitolya-${w}.png`));
   }
+  // Ink-blue version of the logo for ivory backgrounds (same shape, brand royal-blue ink)
+  const { width: lw, height: lh } = await sharp(logo).metadata();
+  const alpha = await sharp(logo).extractChannel('alpha').toBuffer();
+  const ink = await sharp({ create: { width: lw, height: lh, channels: 3, background: { r: 19, g: 32, b: 77 } } })
+    .joinChannel(alpha).png().toBuffer();
+  for (const w of [360, 720]) {
+    await sharp(ink).resize({ width: w }).webp({ quality: 90, alphaQuality: 100 }).toFile(path.join(OUT_BRAND, `logo-vitolya-ink-${w}.webp`));
+  }
   // Diamond emblem cropped from the official logo (used for favicon & loader)
   const emblem = await sharp(logo).extract({ left: 738, top: 0, width: 126, height: 98 }).png().toBuffer();
   await sharp(emblem).toFile(path.join(OUT_BRAND, 'emblem.png'));
