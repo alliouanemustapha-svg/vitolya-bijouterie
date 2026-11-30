@@ -7,7 +7,7 @@ Minimal ivory design with the royal-blue logo as ink and refined gold accents. F
 
 ```
 index.html              Single page: navigation, hero, collections, featured pieces, brand story, editorial, boutique & map, footer
-css/style.css           Design tokens + all styles (mobile breakpoints at 1000px and 640px)
+css/style.css           Design tokens + all styles (breakpoints at 1100px, 900px and 560px)
 js/main.js              Intro veil, smooth scroll (Lenis), reveals, gentle parallax, collection viewer, Leaflet map
 vendor/                 Leaflet 1.9.4 and Lenis, self-hosted (no CDN dependency)
 assets/img/             Optimised photos (WebP 480/960/1600 + JPEG 1200)
@@ -40,7 +40,7 @@ to absolute URLs (e.g. `https://www.vitolya.ma/assets/brand/og-image.jpg`).
   Check the Facebook URL in particular — Facebook page addresses don't always match the handle.
 - **Map tiles** come from OpenStreetMap (free, no key, attribution required). Their usage policy is meant for
   modest traffic; if the site gets busy, switch the tile URL in `js/main.js` to a keyed provider
-  (MapTiler, Stadia Maps…). The royal-blue look is a CSS filter on `.leaflet-tile-pane`.
+  (MapTiler, Stadia Maps…). The warm, soft look is a CSS filter on `.map .leaflet-tile-pane`.
 - **Collections** shown in the viewer are listed in `COLLECTIONS` at the top of `js/main.js`.
-- **Opening hours** were not on the card, so none are shown. Add them to the location card if wanted.
+- **Opening hours** were not on the card, so none are shown. Add them to the boutique section if wanted.
 - Respects `prefers-reduced-motion` (animations and smooth scroll are turned off).
